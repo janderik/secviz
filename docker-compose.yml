@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  secviz:
+    build: .
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    environment:
+      - VITE_SENTINEL_EYE_API=http://sentinel-eye:5000
+      - VITE_THREAT_PULSE_API=http://threat-pulse:5001
+    networks:
+      - secviz-net
+
+networks:
+  secviz-net:
+    driver: bridge
